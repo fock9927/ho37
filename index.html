@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>音高測試網站</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>音高測試網站</h1>
+      <p>使用麥克風測量你唱/吹出的音高，顯示頻率與對應標準音符。</p>
+    </header>
+
+    <main>
+      <div class="card">
+        <button id="startButton">開始測試</button>
+        <button id="stopButton" disabled>停止測試</button>
+      </div>
+
+      <div class="card result-card">
+        <div class="result-item">
+          <span>當前音</span>
+          <strong id="note">--</strong>
+        </div>
+        <div class="result-item">
+          <span>偏差</span>
+          <strong id="detune">-- cents</strong>
+        </div>
+        <div class="result-item">
+          <span>狀態</span>
+          <strong id="status">--</strong>
+        </div>
+      </div>
+
+      <div class="card tuner-card">
+        <div class="meter">
+          <div class="needle" id="needle"></div>
+        </div>
+        <div class="meter-label">調整至中央即可準確</div>
+      </div>
+
+      <div class="card staff-card">
+        <div class="staff-header">
+          <span>五線譜</span>
+          <strong id="staffNote">--</strong>
+        </div>
+        <div class="staff-wrapper">
+          <div class="staff-lines">
+            <div class="staff-line"></div>
+            <div class="staff-line"></div>
+            <div class="staff-line"></div>
+            <div class="staff-line"></div>
+            <div class="staff-line"></div>
+          </div>
+          <svg class="pitch-line" id="pitchTrace" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+          <div class="trace-tooltip" id="traceTooltip"></div>
+          <div class="note-marker" id="noteMarker">
+            <div class="accidental" id="accidental"></div>
+            <div class="note-head"></div>
+            <div class="ledger-lines" id="ledgerLines"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card info-card">
+        <h2>使用說明</h2>
+        <ol>
+          <li>點擊「開始測試」允許瀏覽器使用麥克風。</li>
+          <li>開始演唱或吹奏一個音。</li>
+          <li>觀察實時頻率、音符，以及 cents 偏差。</li>
+        </ol>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
